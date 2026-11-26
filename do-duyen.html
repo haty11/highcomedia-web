@@ -321,7 +321,7 @@ function top(){window.scrollTo(0,0);}
 function frame(inner,wide){return '<div class="stage'+(wide===true?' wide':(wide?' '+wide:''))+'"><div class="valance" aria-hidden="true"></div><div class="stg">'+inner+'</div></div>';}
 document.addEventListener('keydown',function(e){if(KEY&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||''))KEY(e);});
 
-fetch('/do-duyen-data.json?v=2026-11-20').then(function(r){return r.json();}).then(function(d){D=d;intro();}).catch(function(){app.innerHTML='<p>Không tải được dữ liệu. Bạn tải lại trang giúp nhé.</p>';});
+fetch('/do-duyen-data.json?v=2026-11-26').then(function(r){return r.json();}).then(function(d){D=d;intro();}).catch(function(){app.innerHTML='<p>Không tải được dữ liệu. Bạn tải lại trang giúp nhé.</p>';});
 
 /* ---------- trang mở đầu ---------- */
 function intro(msg){

@@ -3,4 +3,5 @@ Allow: /
 Disallow: /_hen-gio/
 Disallow: /admin/
 Disallow: /higharthub/thu-mobile/
+Disallow: /higharthub/m/data.json
 Sitemap: https://highcomedia.com/sitemap.xml

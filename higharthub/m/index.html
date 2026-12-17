@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){try{var L=localStorage,K='ah-view',M=/^\/higharthub\/m(\/|$)/.test(location.pathname),q=new URLSearchParams(location.search),v=q.get('view');
+if(q.has('desktop')){v='d';q.delete('desktop');}
+var nat=Math.min(innerWidth,screen.width||innerWidth)<760?'m':'d';try{sessionStorage.removeItem('ah-desk');}catch(e){}
+if(v==='m'||v==='d'){if(v===nat)L.removeItem(K);else L.setItem(K,v);q.delete('view');var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
+var want=L.getItem(K)||nat,h=location.hash;
+if(M&&want==='d')location.replace('/higharthub/'+(h==='#ban-do'?'#lat-cat':h));
+else if(!M&&want==='m')location.replace('/higharthub/m/'+(h==='#lat-cat'?'#ban-do':h));
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-view]');if(!a)return;e.preventDefault();var v=a.getAttribute('data-view'),h=location.hash;
+ if(v==='d'&&h==='#ban-do')h='#lat-cat';if(v==='m'&&h==='#lat-cat')h='#ban-do';location.href=(v==='m'?'/higharthub/m/':'/higharthub/')+'?view='+v+h;});
+}catch(e){}})();</script>
 <title>High Art Hub · Lịch sử nghệ thuật Đông – Tây | High Comedia</title>
 <meta name="description" content="Bản đồ lịch sử nghệ thuật Đông – Tây: âm nhạc, sân khấu, hội hoạ, kiến trúc, điêu khắc, văn học, điện ảnh trên cùng một dòng thời gian. Miễn phí, mỗi mốc kiểm chứng từ ít nhất hai nguồn.">
 <link rel="canonical" href="https://highcomedia.com/higharthub/">
@@ -219,7 +229,7 @@ span.ic svg{margin:auto;flex:none}
 
  <section class="sc" id="hq"><div class="k">Hỏi đáp</div><h2>Vài điều bạn có thể thắc mắc</h2></section>
  <div class="qa" id="qa"></div>
- <div class="ft">High Art Hub · một góc của highcomedia.com. Bài viết ký bút danh Hh.<br><a href="/higharthub/?desktop=1" style="color:var(--brown);font-weight:700">Xem bản máy tính (tra cứu sâu) →</a></div>
+ <div class="ft">High Art Hub · một góc của highcomedia.com. Bài viết ký bút danh Hh.<br><a href="/higharthub/" data-view="d" style="color:var(--brown);font-weight:700">Xem bản máy tính (tra cứu sâu) →</a></div>
 </div>
 
 <style>

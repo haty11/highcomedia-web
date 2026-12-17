@@ -4,14 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){try{var L=localStorage,K='ah-view',M=/^\/higharthub\/m(\/|$)/.test(location.pathname),q=new URLSearchParams(location.search),v=q.get('view');
+var D2M={'#lat-cat':'#ban-do','#bo-mon':'#ban-do','#cac-tap':'#vs','#hoi-dap':'#qa','#do-phu':'#cvs'},M2D={'#ban-do':'#lat-cat','#vs':'#cac-tap','#qa':'#hoi-dap','#cvs':'#do-phu'};
+function d2m(h){return D2M[h]||(/^#tap-/.test(h)?'#vs':h);}function m2d(h){return M2D[h]||h;}
 if(q.has('desktop')){v='d';q.delete('desktop');}
 var nat=Math.min(innerWidth,screen.width||innerWidth)<760?'m':'d';try{sessionStorage.removeItem('ah-desk');}catch(e){}
-if(v==='m'||v==='d'){if(v===nat)L.removeItem(K);else L.setItem(K,v);q.delete('view');var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
-var want=L.getItem(K)||nat,h=location.hash;
-if(M&&want==='d')location.replace('/higharthub/'+(h==='#ban-do'?'#lat-cat':h));
-else if(!M&&want==='m')location.replace('/higharthub/m/'+(h==='#lat-cat'?'#ban-do':h));
+if(v==='m'||v==='d'){if(v===nat)L.removeItem(K);else L.setItem(K,v);q.delete('view');}
+var s=q.toString(),h=location.hash;
+if(!M&&(h==='#ban-do'||h==='#bo-mon'))h='#lat-cat';
+if(location.search!==(s?'?'+s:'')||h!==location.hash)history.replaceState(null,'',location.pathname+(s?'?'+s:'')+h);
+var want=L.getItem(K)||nat;
+if(M&&want==='d')location.replace('/higharthub/'+m2d(h));
+else if(!M&&want==='m')location.replace('/higharthub/m/'+d2m(h));
+else if(!M&&h==='#lat-cat')addEventListener('load',function(){var e=document.getElementById('lat-cat');if(e)e.scrollIntoView();});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-view]');if(!a)return;e.preventDefault();var v=a.getAttribute('data-view'),h=location.hash;
- if(v==='d'&&h==='#ban-do')h='#lat-cat';if(v==='m'&&h==='#lat-cat')h='#ban-do';location.href=(v==='m'?'/higharthub/m/':'/higharthub/')+'?view='+v+h;});
+ location.href=(v==='m'?'/higharthub/m/':'/higharthub/')+'?view='+v+(v==='m'?d2m(h):m2d(h));});
 }catch(e){}})();</script>
 <title>High Art Hub · Lịch sử nghệ thuật Đông – Tây | High Comedia</title>
 <meta name="description" content="Bản đồ lịch sử nghệ thuật Đông – Tây: âm nhạc, sân khấu, hội hoạ, kiến trúc, điêu khắc, văn học, điện ảnh trên cùng một dòng thời gian. Miễn phí, mỗi mốc kiểm chứng từ ít nhất hai nguồn.">
@@ -685,7 +691,8 @@ function route(){const h=decodeURIComponent(location.hash);
  if(h==='#ban-do')return goMap(null,true);
  let m=h.match(/^#moc-(.+)$/);if(m){const e=EV.find(x=>x.i===m[1]);if(e)return goMap(e,true);}
  m=h.match(/^#nam-(.+)$/);if(m){const ei=ERAS.findIndex(x=>x.s===m[1]);goMap(null,true);if(ei>=0)setTimeout(()=>{const el=document.querySelector(`.eg[data-e="${ei}"]`);if(el)jumpEra(el);},120);return;}
- if(!document.body.classList.contains('vh'))goHome(true);}
+ if(!document.body.classList.contains('vh'))goHome(true);
+ const sec=/^#(vs|qa|cvs|hv)$/.test(h)&&document.getElementById(h.slice(1));if(sec)setTimeout(()=>sec.scrollIntoView({block:'start'}),60);}
 addEventListener('popstate',route);
 
 function hideHint(){$('hint').style.opacity=0;}

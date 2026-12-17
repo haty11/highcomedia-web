@@ -4,14 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){try{var L=localStorage,K='ah-view',M=/^\/higharthub\/m(\/|$)/.test(location.pathname),q=new URLSearchParams(location.search),v=q.get('view');
+var D2M={'#lat-cat':'#ban-do','#bo-mon':'#ban-do','#cac-tap':'#vs','#hoi-dap':'#qa','#do-phu':'#cvs'},M2D={'#ban-do':'#lat-cat','#vs':'#cac-tap','#qa':'#hoi-dap','#cvs':'#do-phu'};
+function d2m(h){return D2M[h]||(/^#tap-/.test(h)?'#vs':h);}function m2d(h){return M2D[h]||h;}
 if(q.has('desktop')){v='d';q.delete('desktop');}
 var nat=Math.min(innerWidth,screen.width||innerWidth)<760?'m':'d';try{sessionStorage.removeItem('ah-desk');}catch(e){}
-if(v==='m'||v==='d'){if(v===nat)L.removeItem(K);else L.setItem(K,v);q.delete('view');var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}
-var want=L.getItem(K)||nat,h=location.hash;
-if(M&&want==='d')location.replace('/higharthub/'+(h==='#ban-do'?'#lat-cat':h));
-else if(!M&&want==='m')location.replace('/higharthub/m/'+(h==='#lat-cat'?'#ban-do':h));
+if(v==='m'||v==='d'){if(v===nat)L.removeItem(K);else L.setItem(K,v);q.delete('view');}
+var s=q.toString(),h=location.hash;
+if(!M&&(h==='#ban-do'||h==='#bo-mon'))h='#lat-cat';
+if(location.search!==(s?'?'+s:'')||h!==location.hash)history.replaceState(null,'',location.pathname+(s?'?'+s:'')+h);
+var want=L.getItem(K)||nat;
+if(M&&want==='d')location.replace('/higharthub/'+m2d(h));
+else if(!M&&want==='m')location.replace('/higharthub/m/'+d2m(h));
+else if(!M&&h==='#lat-cat')addEventListener('load',function(){var e=document.getElementById('lat-cat');if(e)e.scrollIntoView();});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-view]');if(!a)return;e.preventDefault();var v=a.getAttribute('data-view'),h=location.hash;
- if(v==='d'&&h==='#ban-do')h='#lat-cat';if(v==='m'&&h==='#lat-cat')h='#ban-do';location.href=(v==='m'?'/higharthub/m/':'/higharthub/')+'?view='+v+h;});
+ location.href=(v==='m'?'/higharthub/m/':'/higharthub/')+'?view='+v+(v==='m'?d2m(h):m2d(h));});
 }catch(e){}})();</script>
 <title>High Art Hub · Nghệ thuật nối qua các thời kỳ | High Comedia</title>
 <meta name="description" content="Bản đồ nghệ thuật đang vẽ dở: âm nhạc, sân khấu, hội hoạ, kiến trúc… đặt cạnh nhau theo dòng thời gian. Cùng xây qua kênh YouTube Đào Ngọc Hà. Bài viết có kiểm chứng nguồn.">
@@ -200,7 +206,10 @@ section.lc{padding:22px 0 60px}
 .lg2 a{margin-left:auto;font-weight:700}
 .dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--cream);border-left:2px solid var(--ink);z-index:60;transform:translateX(105%);transition:transform .14s ease-out;overflow-y:auto;padding:22px 24px 40px;box-shadow:-12px 0 0 rgba(255,164,6,.0)}
 .dbg{display:none!important}
-.cv{cursor:grab}.pan .cv,.pan .cv *{cursor:grabbing!important}
+.cv *{cursor:inherit}.cv .scr i{cursor:ew-resize}
+.rtc{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(172,31,1,.45);border-radius:50%;pointer-events:none;z-index:7;opacity:0;transition:opacity .2s,width .18s,height .18s,margin .18s,border-color .18s;will-change:transform}
+.rtc.on{opacity:1}.rtc.lock{width:42px;height:42px;margin:-21px 0 0 -21px;border:2px solid var(--red)}.pan .rtc{width:22px;height:22px;margin:-11px 0 0 -11px}
+html[data-theme=dark] .rtc{border-color:rgba(255,164,6,.55)}html[data-theme=dark] .rtc.lock{border-color:var(--amber)}
 .scr i{pointer-events:auto;cursor:ew-resize}.scr i:hover{transform:scale(1.25)}
 .nd.sel{box-shadow:0 0 0 3px var(--red)!important;z-index:6;opacity:1!important}
 .cv.icn .nd.k-ev.sel{box-shadow:0 0 0 3px var(--red)!important;transform:translate(-50%,-50%) scale(1.3)}
@@ -249,7 +258,7 @@ html[data-theme=dark] .dic{border-color:#EEE6D6}html[data-theme=dark] .dic.e{bor
 .lns{border-right:1.5px solid var(--ink);background:var(--cream);padding-top:30px}
 .lnl{height:64px;display:flex;align-items:center;gap:10px;padding:0 12px;border-top:1px solid var(--line)}.lnl b{display:block;font-size:13.5px;line-height:1.2}.lnl small{font-size:11px;color:var(--mut)}
 .lnl.mu{background:#FFF1D6}.lnl svg{flex:none}
-.cv{position:relative;height:calc(30px + 7*64px);background:#fff;cursor:ew-resize;touch-action:pan-y;user-select:none;overflow:hidden}
+.cv{position:relative;height:calc(30px + 7*64px);background:#fff;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='7'/%3E%3Cpath d='M14 2v6M14 20v6M2 14h6M20 14h6'/%3E%3C/g%3E%3Cg fill='none' stroke='%23AC1F01' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='7'/%3E%3Cpath d='M14 2v6M14 20v6M2 14h6M20 14h6'/%3E%3C/g%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23AC1F01'/%3E%3C/svg%3E") 14 14, crosshair;touch-action:pan-y;user-select:none;overflow:hidden}
 .ax{position:absolute;left:0;right:0;top:0;height:30px;border-bottom:1px solid var(--line)}.ax span{position:absolute;top:8px;transform:translateX(-50%);font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ax span:after{content:'';position:absolute;left:50%;top:18px;height:2000px;border-left:1px dashed rgba(26,26,26,.07)}
 .bands{position:absolute;inset:30px 0 0}.bd2{position:absolute;top:0;bottom:0;background:rgba(245,239,227,.0);border-left:1px solid rgba(26,26,26,.1)}.bd2.o{background:rgba(245,239,227,.55)}
@@ -537,7 +546,7 @@ html[data-theme=dark] .arg{color:#45B39D;border-color:#45B39D}
     <div class="mf"><a class="mcta" href="/khoa-hoc-drop-in" data-hc-act="waitlist:dropin" data-hc-sw="dropin" data-hc-oact="reg:dropin" data-hc-orig="Giữ chỗ học thử ·&amp;nbsp;&lt;span data-hc=&quot;dropin.sale&quot;&gt;250K&lt;/span&gt;" onclick="var c=document.getElementById('m-nav');if(c)c.checked=false;document.documentElement.style.overflow=''">Báo khi mở lớp</a><a class="mz" href="https://zalo.me/0909851086" target="_blank" rel="noopener">Hỏi nhanh qua Zalo →</a></div>
     <script>(function(){var n=document.currentScript.parentNode,x0=null;n.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});n.addEventListener('touchend',function(e){if(x0!==null&&e.changedTouches[0].clientX-x0>70){var c=document.getElementById('m-nav');if(c)c.checked=false;document.documentElement.style.overflow=''}x0=null},{passive:true})})()</script>
   </nav></div></div></header><!--/HEAD-->
-<nav class="sub" aria-label="Mục lục trang"><div class="in"><a href="#lat-cat" data-spy="lat-cat">Lát cắt đồng đại</a><a href="#ban-do" data-spy="ban-do">Độ phủ</a><a href="#cac-tap" data-spy="cac-tap">Các tập</a><a href="#cung-xay" data-spy="cung-xay">Cùng xây</a><a href="#cam-ket" data-spy="cam-ket">Cam kết</a><a href="#gop-y" data-spy="gop-y">Góp ý</a><a href="#hoi-dap" data-spy="hoi-dap">Hỏi đáp</a></div></nav>
+<nav class="sub" aria-label="Mục lục trang"><div class="in"><a href="#lat-cat" data-spy="lat-cat">Lát cắt đồng đại</a><a href="#do-phu" data-spy="do-phu">Độ phủ</a><a href="#cac-tap" data-spy="cac-tap">Các tập</a><a href="#cung-xay" data-spy="cung-xay">Cùng xây</a><a href="#cam-ket" data-spy="cam-ket">Cam kết</a><a href="#gop-y" data-spy="gop-y">Góp ý</a><a href="#hoi-dap" data-spy="hoi-dap">Hỏi đáp</a></div></nav>
 <main>
 <section class="hero"><div class="wrap x g">
  <div>
@@ -568,7 +577,7 @@ html[data-theme=dark] .arg{color:#45B39D;border-color:#45B39D}
   </div>
   <div class="ov" aria-label="Thanh toàn cảnh thời gian"><div class="ovb"></div><div class="ovd"></div><div class="br" tabindex="0" aria-label="Khung đang xem"><i class="h l"></i><i class="h r"></i></div></div>
   <aside class="dr" aria-hidden="true" aria-label="Bảng tra cứu"><button class="dx2" type="button" aria-label="Đóng bảng tra cứu">✕</button><div class="dc2"></div></aside>
-  <div class="lg2"><span class="lgi"><span class="dic sm" title="Âm nhạc"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="#FFA406"/><circle cx="24" cy="24" r="6" fill="#1A1A1A"/></svg></span>Âm nhạc</span><span class="lgi"><span class="dic sm" title="Sân khấu &amp; Múa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 41 38H7z" fill="#AC1F01"/><circle cx="24" cy="29" r="4" fill="#F5EFE3"/></svg></span>Sân khấu &amp; Múa</span><span class="lgi"><span class="dic sm" title="Hội hoạ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" fill="#8A4B00"/><circle cx="24" cy="24" r="9" fill="#FFA406"/></svg></span>Hội hoạ</span><span class="lgi"><span class="dic sm" title="Điện ảnh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="32" r="6" fill="#AC1F01"/><path d="M16 32 40 10M16 32 42 22M16 32 38 34" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/></svg></span>Điện ảnh</span><span class="ge"><i class="n9"></i>Phương Đông</span><span class="ge"><i class="n10"></i>Việt Nam</span><span><i class="n6"></i>Chấm rỗng: lý thuyết, phát minh</span><span><i class="n7"></i>Có video trên kênh</span><span><i class="n3"></i>Ảnh hưởng trực tiếp</span><span><i class="n4"></i>Cùng tinh thần thời đại</span><a href="#ban-do">Xem độ phủ bản đồ ↓</a><a href="/higharthub/m/" data-view="m" class="vsw">Xem bản điện thoại</a></div>
+  <div class="lg2"><span class="lgi"><span class="dic sm" title="Âm nhạc"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="#FFA406"/><circle cx="24" cy="24" r="6" fill="#1A1A1A"/></svg></span>Âm nhạc</span><span class="lgi"><span class="dic sm" title="Sân khấu &amp; Múa"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 41 38H7z" fill="#AC1F01"/><circle cx="24" cy="29" r="4" fill="#F5EFE3"/></svg></span>Sân khấu &amp; Múa</span><span class="lgi"><span class="dic sm" title="Hội hoạ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" fill="#8A4B00"/><circle cx="24" cy="24" r="9" fill="#FFA406"/></svg></span>Hội hoạ</span><span class="lgi"><span class="dic sm" title="Điện ảnh"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="32" r="6" fill="#AC1F01"/><path d="M16 32 40 10M16 32 42 22M16 32 38 34" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/></svg></span>Điện ảnh</span><span class="ge"><i class="n9"></i>Phương Đông</span><span class="ge"><i class="n10"></i>Việt Nam</span><span><i class="n6"></i>Chấm rỗng: lý thuyết, phát minh</span><span><i class="n7"></i>Có video trên kênh</span><span><i class="n3"></i>Ảnh hưởng trực tiếp</span><span><i class="n4"></i>Cùng tinh thần thời đại</span><a href="#do-phu">Xem độ phủ bản đồ ↓</a><a href="/higharthub/m/" data-view="m" class="vsw">Xem bản điện thoại</a></div>
  </div>
  <div class="sls"><div class="sl" id="nam-450-tcn" data-i="0" data-slug="450-tcn">
  <div class="slh"><div><div class="k">Lát cắt · Tiền sử &amp; Cổ đại · trước 500</div><h3 class="sy">~450 TCN <span>— Athens và sân khấu ngoài trời</span></h3><p class="stg">“Cái đẹp là tỉ lệ, và nghệ thuật là việc chung của thành bang”</p></div>
@@ -599,7 +608,7 @@ html[data-theme=dark] .arg{color:#45B39D;border-color:#45B39D}
 </div></section>
 <div class="dbg"></div>
 
-<section class="s w" id="ban-do"><div class="wrap">
+<section class="s w" id="do-phu"><div class="wrap">
  <div class="k">Độ phủ của bản đồ</div>
  <h2>Bản đồ đã vẽ tới đâu?</h2>
  <p class="intro">Mỗi ô là số mốc đã kiểm chứng của một bộ môn trong một thời kỳ, tách phương Tây và phương Đông. Ô càng đậm, bản đồ chỗ đó càng dày. Ô trống là phần đang chờ được vẽ. Bấm một ô để mở đúng chỗ đó trên bản đồ.</p>
@@ -794,6 +803,14 @@ html[data-theme=dark] .arg{color:#45B39D;border-color:#45B39D}
   else hov(ev);});
  cv.addEventListener('pointerup',function(ev){if(drag==='s'){drag=null;root.classList.remove('drag');setYear(yr,true,true);}
   else if(pan){var was=pan.mv;pan=null;root.classList.remove('pan');if(!was){mv(ev);setYear(yr,true,true);}}});
+ // vòng ngắm: đi theo con trỏ hơi trễ, bắt dính vào mốc khi rê qua
+ var rtc=document.createElement('i');rtc.className='rtc';rtc.setAttribute('aria-hidden','true');cv.appendChild(rtc);
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,rx=0,ry=0,tx=0,ty=0,rq=0;
+ function rstep(){rq=0;var k=RM?1:.28;rx+=(tx-rx)*k;ry+=(ty-ry)*k;rtc.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px)';if(Math.abs(tx-rx)+Math.abs(ty-ry)>.4)rq=requestAnimationFrame(rstep);}
+ cv.addEventListener('pointermove',function(ev){if(ev.pointerType!=='mouse')return;var r=cv.getBoundingClientRect(),b=ev.target.closest&&ev.target.closest('.nd');
+  if(b){var q=b.getBoundingClientRect();tx=q.left+q.width/2-r.left;ty=q.top+q.height/2-r.top;}else{tx=ev.clientX-r.left;ty=ev.clientY-r.top;}
+  rtc.classList.toggle('lock',!!b);if(!rtc.classList.contains('on')){rx=tx;ry=ty;rtc.classList.add('on');}if(!rq)rq=requestAnimationFrame(rstep);});
+ cv.addEventListener('pointerleave',function(){rtc.classList.remove('on','lock');});
  cv.addEventListener('pointercancel',function(){drag=null;pan=null;root.classList.remove('pan','drag');});
  // bánh xe: vuốt ngang / Shift+cuộn để trượt, Ctrl (hoặc chụm 2 ngón) để phóng to quanh con trỏ
  cv.addEventListener('wheel',function(ev){var dx=ev.deltaX,dy=ev.deltaY,f=P(from),s=P(to)-P(from);

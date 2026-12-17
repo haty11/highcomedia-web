@@ -357,7 +357,7 @@ html[data-theme=dark] .lg2 .n2{background:var(--card)}
 .dcn li{background:#fff;border:1px solid var(--line);border-left:3px solid var(--brown);border-radius:10px;padding:9px 12px}.dcn li.direct{border-left-color:var(--red)}
 .dcn li b{font-size:13px}.dcn li span{font-size:11.5px;color:var(--mut);margin-left:8px}.dcn li p{margin:4px 0 0!important;font-size:14px!important;line-height:1.5!important}
 html[data-theme=dark] .dcn li{background:var(--card)}
-.de{line-height:1.9}.trx{display:block;font-weight:500;font-size:13.5px;line-height:1.6;margin-top:6px;color:var(--mut)}.trx b{font-weight:700}.trx a{font-weight:600}
+.de{line-height:1.9}.dsrc{margin-top:10px;font-weight:400;line-height:1.5}.dsrc summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--mut);display:inline-flex;align-items:center;gap:6px}.dsrc summary::-webkit-details-marker{display:none}.dsrc summary::after{content:'+';font-size:16px;line-height:1}.dsrc[open] summary::after{content:'−'}.dsrc ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;color:var(--mut)}.dsrc li{margin:0 0 4px}.dsrc a{color:inherit;font-weight:500}.dsrc .trx{list-style:none;margin-left:-16px}
 .lg2 .n5{width:10px;height:10px;border-radius:50%;background:var(--red);border:1.5px solid var(--red)}.lg2 .n6{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--brown);background:transparent}
 .lg2 .n7{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--ink)}
 .ovd i.k-ev{width:4px;height:4px;margin-left:-2px}.ovd i.k-mus{background:var(--amber)}.ovd i.k-the{background:var(--red)}
@@ -742,7 +742,7 @@ function AHINIT(){
  var cv=document.getElementById('cv'),nds=cv.querySelector('.nds'),bands=cv.querySelector('.bands'),ax=cv.querySelector('.ax'),thr=cv.querySelector('.thr'),scr=cv.querySelector('.scr'),slab=scr.querySelector('.sl2'),tip=cv.querySelector('.tip');
  var ov=root.querySelector('.ov'),ovb=ov.querySelector('.ovb'),ovd=ov.querySelector('.ovd'),br=ov.querySelector('.br');
  var sls=[].slice.call(document.querySelectorAll('.sl')),stp=[].slice.call(root.querySelectorAll('.stp'));
- var E=A.eras,LH=64,cur=-1,from=-18000,to=2030,yr=1786,REG='w';
+ var E=A.eras,LH=64,cur=-1,from=-18000,to=2030,yr=1786,REG=root.querySelector('.rgn:not(.lkt) button.on')?root.querySelector('.rgn:not(.lkt) button.on').dataset.r:'w';
  function fy(y){y=Math.round(y);return y<0?(-y)+A.bc:''+y;}
  // thanh toàn cảnh: mỗi thời kỳ một đoạn có độ rộng cố định (không tuyến tính)
  var W=[.15,.19,.16,.18,.16,.16],acc=[0];W.forEach(function(w,i){acc.push(acc[i]+w);});

@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /_hen-gio/
 Disallow: /admin/
+Disallow: /higharthub/thu-mobile/
 Sitemap: https://highcomedia.com/sitemap.xml

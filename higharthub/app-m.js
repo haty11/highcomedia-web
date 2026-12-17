@@ -263,7 +263,7 @@ addEventListener('popstate',route);
 
 function hideHint(){$('hint').style.opacity=0;}
 addEventListener('resize',()=>{top();measure();});
-fetch('/higharthub/m/data.json?v=8e1efdc0').then(r=>r.json()).then(d=>{D=d;ERAS=d.eras;EV=d.ev.slice().sort((a,b)=>a.y-b.y);
+fetch('/higharthub/m/data.json?v=b06b1a6d').then(r=>r.json()).then(d=>{D=d;ERAS=d.eras;EV=d.ev.slice().sort((a,b)=>a.y-b.y);
  EV.forEach(e=>{e.q1=nq(e.t);e.q2=nq([e.yl,e.sh,e.sb,d.ln[e.l]].join(' '));e.q3=nq(e.d);});
  EV.forEach(e=>{if(e.g&&e.g[1]!=null){const t=d.ev[e.g[1]];e.g=[e.g[0],EV.indexOf(t)];}});
  D.lanes.forEach(x=>ON.add(x));chips();top();build();initHome(d);route();setTimeout(()=>{top();measure();},400);setTimeout(hideHint,5000);
